@@ -16,19 +16,23 @@
     <meta property="og:type" content="website" />
     <style>
       :root {
-        --bg-canvas: #fafcf9;
+        --bg-canvas: #fffafb;
         --bg-surface: #ffffff;
-        --bg-subtle: #eef6f1;
-        --bg-warm: #f7f4ec;
-        --text-primary: #1b312a;
-        --text-secondary: #395048;
-        --text-muted: #566e66;
-        --accent: #247d64;
-        --accent-hover: #1b644f;
-        --accent-soft: #e6f4ee;
-        --border-hairline: rgba(27, 49, 42, 0.1);
-        --border-strong: rgba(27, 49, 42, 0.2);
-        --focus-ring: rgba(36, 125, 100, 0.34);
+        --bg-subtle: #fdf2f5;
+        --bg-warm: #faedf1;
+        --text-primary: #2e1822;
+        --text-secondary: #563a47;
+        --text-muted: #745362;
+        --accent: #a63d68;
+        --accent-hover: #8c2f56;
+        --accent-soft: #fdecf0;
+        --btn-bg: #fff0f3;
+        --btn-bg-hover: #fce0e7;
+        --btn-text: #3a1926;
+        --btn-border: rgba(156, 62, 96, 0.28);
+        --border-hairline: rgba(94, 38, 62, 0.11);
+        --border-strong: rgba(94, 38, 62, 0.22);
+        --focus-ring: rgba(166, 61, 104, 0.34);
         --header-height: 68px;
         --radius-sm: 12px;
         --radius-md: 24px;
@@ -125,7 +129,7 @@
         top: 0;
         z-index: 100;
         height: var(--header-height);
-        background-color: rgba(250, 252, 249, 0.92);
+        background-color: rgba(255, 250, 251, 0.92);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         border-bottom: 1px solid var(--border-hairline);
@@ -206,17 +210,20 @@
         padding: 9px 20px;
         font-size: 15px;
         font-weight: 700;
-        color: #ffffff;
-        background-color: var(--accent);
+        color: var(--btn-text);
+        background-color: var(--btn-bg);
+        border: 1px solid var(--btn-border);
         border-radius: var(--radius-sm);
         white-space: nowrap;
         flex-shrink: 0;
         transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
           transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       .header-action:hover {
-        background-color: var(--accent-hover);
+        background-color: var(--btn-bg-hover);
+        border-color: rgba(140, 47, 86, 0.34);
       }
 
       .header-action:active {
@@ -306,20 +313,22 @@
         justify-content: center;
         min-height: 50px;
         padding: 13px 28px;
-        background-color: var(--accent);
-        color: #ffffff;
+        background-color: var(--btn-bg);
+        color: var(--btn-text);
         font-size: 16px;
         font-weight: 700;
-        border: 1px solid transparent;
+        border: 1px solid var(--btn-border);
         border-radius: var(--radius-sm);
         white-space: nowrap;
         cursor: pointer;
         transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
           transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       .btn-primary:hover {
-        background-color: var(--accent-hover);
+        background-color: var(--btn-bg-hover);
+        border-color: rgba(140, 47, 86, 0.34);
       }
 
       .btn-primary:active {
@@ -507,11 +516,11 @@
         gap: 8px;
         min-height: 44px;
         padding: 10px 20px;
-        background-color: var(--bg-surface);
-        color: var(--text-primary);
+        background-color: var(--btn-bg);
+        color: var(--btn-text);
         font-size: 16px;
         font-weight: 700;
-        border: 1px solid var(--border-strong);
+        border: 1px solid var(--btn-border);
         border-radius: var(--radius-sm);
         white-space: nowrap;
         cursor: pointer;
@@ -521,9 +530,8 @@
       }
 
       .btn-secondary:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-        background-color: #ffffff;
+        background-color: var(--btn-bg-hover);
+        border-color: rgba(140, 47, 86, 0.34);
       }
 
       .copy-feedback {
